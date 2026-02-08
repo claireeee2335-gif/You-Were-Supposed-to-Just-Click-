@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>You Were Supposed to Just Click 💗</title>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #ffe6f0, #fffafc);
+    font-family: "Comic Sans MS", "Poppins", sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    overflow: hidden;
+  }
+
+  h1 {
+    color: #ff4f81;
+    margin-bottom: 5px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: #666;
+  }
+
+  #game {
+    width: 700px;
+    height: 350px;
+    background: radial-gradient(circle at top, #ffffff, #ffeef4);
+    border-radius: 30px;
+    margin: 20px auto;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(255, 105, 135, 0.25);
+    overflow: hidden;
+  }
+
+  #player {
+    position: absolute;
+    font-size: 32px;
+    left: 30px;
+    top: 160px;
+    transition: transform 0.1s;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 26px;
+    animation: float 2.5s ease-in-out infinite;
+    cursor: pointer;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+  }
+
+  #message-box {
+    margin-top: 15px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 14px;
+    width: 75%;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  }
+
+  #message {
+    color: #d6336c;
+    font-size: 16px;
+  }
+
+  .fade {
+    animation: fadeIn 1s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  #ending {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 240, 246, 0.95);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-size: 18px;
+    color: #b0004b;
+    padding: 30px;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>You Were Supposed to Just Click 💗</h1>
+<p class="subtitle">But now you’re here. So… play.</p>
+
+<div id="game">
+  <div id="player">🧸</div>
+
+  <div class="heart" style="top: 80px; left: 250px;">💗</div>
+  <div class="heart" style="top: 220px; left: 400px;">💗</div>
+  <div class="heart" style="top: 120px; left: 560px;">💗</div>
+</div>
+
+<div id="message-box">
+  <p id="message">Use arrow keys or WASD. Don’t overthink it.</p>
+</div>
+
+<div id="ending">
+  <h2>Okay. You win.</h2>
+  <p>
+    You collected all the hearts.<br><br>
+    Which is funny, because you already had mine.<br><br>
+    I made this because I miss you.<br>
+    Because I love you.<br>
+    Because choosing you is easy.<br><br>
+    Come back to me soon, yeah? 💗
+  </p>
+</div>
+
+<script>
+  const player = document.getElementById("player");
+  const hearts = document.querySelectorAll(".heart");
+  const messageBox = document.getElementById("message");
+  const ending = document.getElementById("ending");
+
+  let x = 30;
+  let y = 160;
+  let collected = 0;
+
+  const messages = [
+    "Hey— that one counted. Don’t act cool.",
+    "Okay wow. You’re good at this.",
+    "That was the last one. Figures."
+  ];
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === "d") x += 12;
+    if (e.key === "ArrowLeft" || e.key === "a") x -= 12;
+    if (e.key === "ArrowUp" || e.key === "w") y -= 12;
+    if (e.key === "ArrowDown" || e.key === "s") y += 12;
+
+    x = Math.max(0, Math.min(660, x));
+    y = Math.max(0, Math.min(300, y));
+
+    player.style.left = x + "px";
+    player.style.top = y + "px";
+
+    checkCollision();
+  });
+
+  function checkCollision() {
+    hearts.forEach((heart, index) => {
+      if (heart.style.display === "none") return;
+
+      const hx = heart.offsetLeft;
+      const hy = heart.offsetTop;
+
+      if (Math.abs(x - hx) < 30 && Math.abs(y - hy) < 30) {
+        heart.style.display = "none";
+        messageBox.innerText = messages[collected];
+        messageBox.classList.add("fade");
+        collected++;
+
+        if (collected === hearts.length) {
+          setTimeout(() => {
+            ending.style.display = "flex";
+          }, 800);
+        }
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
